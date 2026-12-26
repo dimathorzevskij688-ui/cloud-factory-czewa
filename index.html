@@ -13,7 +13,6 @@
       --card-bg: #ffffff;
       --text-main: #1a1a1a;
       --text-muted: #7a828a;
-      --border-light: #e6e8eb;
     }
 
     * {
@@ -32,7 +31,6 @@
       padding-bottom: 85px;
     }
 
-    /* Уведомление сверху */
     .toast {
       position: fixed;
       top: 12px;
@@ -56,13 +54,12 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Шапка */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -87,7 +84,6 @@
       background: #fff;
     }
 
-    /* Контейнер страниц */
     .page {
       display: none;
       padding: 12px 14px;
@@ -96,7 +92,6 @@
       display: block;
     }
 
-    /* Заголовок каталога */
     .catalog-header {
       display: flex;
       justify-content: space-between;
@@ -112,7 +107,6 @@
       color: var(--text-muted);
     }
 
-    /* Сетка товаров */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -128,11 +122,10 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
     .card.out-of-stock {
       opacity: 0.75;
     }
-    .card.out-of-stock .img-wrap img {
+    .card.out-of-stock .img-wrap {
       filter: grayscale(100%);
     }
 
@@ -159,16 +152,13 @@
       bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       padding: 4px 10px;
       border-radius: 12px;
       font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    .card.out-of-stock .stock-badge {
-      color: #666;
     }
 
     .title {
@@ -190,7 +180,6 @@
       align-items: center;
       margin-bottom: 10px;
     }
-
     .qty-box {
       display: flex;
       align-items: center;
@@ -213,7 +202,6 @@
       font-size: 14px;
       font-weight: 600;
     }
-
     .price-tag {
       font-size: 16px;
       font-weight: 800;
@@ -229,7 +217,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
     }
     .btn-add:active {
       background: var(--primary-hover);
@@ -239,7 +226,6 @@
       cursor: not-allowed;
     }
 
-    /* Корзина */
     .cart-item {
       background: #fff;
       border-radius: 18px;
@@ -251,8 +237,8 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
     .cart-item img {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 12px;
       object-fit: cover;
       background: #f5f6f8;
@@ -281,7 +267,6 @@
       color: #999;
       font-size: 18px;
       cursor: pointer;
-      padding: 4px;
     }
 
     .summary-box {
@@ -306,7 +291,6 @@
       font-weight: 800;
     }
 
-    /* Модалка оформления заказа */
     .modal {
       display: none;
       position: fixed;
@@ -344,6 +328,7 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      font-weight: 600;
     }
     .delivery-option.selected {
       background: #fff;
@@ -390,13 +375,12 @@
       margin-top: 2px;
     }
 
-    /* Нижняя навигация */
     nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       display: flex;
       justify-content: space-around;
@@ -414,7 +398,7 @@
       font-weight: 500;
       cursor: pointer;
       position: relative;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 14px;
     }
     .nav-item.active {
@@ -438,19 +422,28 @@
 </head>
 <body>
 
-  <!-- Уведомление -->
   <div id="toast" class="toast">✔ <span id="toast-text">Dodano do koszyka</span></div>
 
-  <!-- Шапка -->
   <header>
     <div class="logo">MY <span>SMOKE</span> Shop</div>
     <div class="badge-18">18+</div>
   </header>
 
-  <!-- Главная (Каталог) -->
   <div id="page-home" class="page active">
     <div class="catalog-header">
       <h2>Liquidy</h2>
       <span id="flavors-count">Smaków: 0</span>
     </div>
     <div id="product-grid" class="grid"></div>
+  </div>
+
+  <div id="page-cart" class="page">
+    <h2 style="margin-bottom: 14px;">Koszyk</h2>
+    <div id="cart-items"></div>
+    <div id="cart-summary" class="summary-box" style="display: none;">
+      <div class="summary-row">
+        <span>Butelek: <strong id="total-bottles">0</strong></span>
+        <span id="total-price">0 zł</span>
+      </div>
+
+    
