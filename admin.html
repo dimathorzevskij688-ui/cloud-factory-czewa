@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо — Админ-панель</title>
+<style>
+body {
+  background:#111827;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+input,button {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border-radius:8px;
+  border:0;
+  box-sizing:border-box;
+}
+button {
+  background:#6366f1;
+  color:white;
+  font-weight:bold;
+}
+.product {
+  background:#263244;
+  padding:15px;
+  margin-top:12px;
+  border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🛠 Демо — Админ-панель</h2>
+
+<input id="name" placeholder="Название товара">
+<input id="price" type="number" placeholder="Цена в zł">
+
+<button onclick="addProduct()">Добавить товар</button>
+
+<h3>📦 Тестовые товары</h3>
+<div id="products"></div>
+
+<script>
+let products = [];
+
+function addProduct() {
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+
+  if (!name || !price || Number(price) <= 0) {
+    alert("Заполни название и цену");
+    return;
+  }
+
+  products.push({name, price});
+  document.getElementById("name").value = "";
+  document.getElementById("price").value = "";
+  renderProducts();
+}
+
+function deleteProduct(index) {
+  products.splice(index, 1);
+  renderProducts();
+}
+
+function renderProducts() {
+  document.getElementById("products").innerHTML =
+    products.map((p, i) => `
+      <div class="product">
+        <b>${escapeHTML(p.name)}</b>
+        <p>${p.price} zł</p>
+        <button onclick="deleteProduct(${i})">Удалить</button>
+      </div>
+    `).join("");
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+</script>
+
+</body>
+</html>
