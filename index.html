@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cloud Factory Czewa</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ min-height:100vh;
+
+ background:radial-gradient(ellipse at top,#291044 0%,#100b18 48%,#08080c 100%);
+
+ color:#fff;
+
+ font-family:Arial,sans-serif;
+
+ padding:22px 18px;
+
+}
+
+header{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+}
+
+.logo{font-size:19px;font-weight:800;letter-spacing:1px}
+
+.logo span{color:#bd75ff}
+
+.lang button{
+
+ background:#21142d;color:#fff;border:1px solid #7741a0;
+
+ border-radius:9px;padding:8px 11px;margin-left:4px;
+
+}
+
+.lang button.active{background:#873bc1}
+
+.hero{
+
+ text-align:center;
+
+ padding:70px 10px 40px;
+
+}
+
+.symbol{
+
+ width:92px;height:92px;margin:auto auto 25px;
+
+ border:1px solid #b66cff;border-radius:28px;
+
+ display:grid;place-items:center;
+
+ font-size:42px;color:#d4a0ff;
+
+ box-shadow:0 0 35px #8e36c866;
+
+}
+
+h1{font-size:32px;margin:0 0 12px}
+
+h1 span{color:#c17aff}
+
+.subtitle{color:#b9a9c8;line-height:1.6}
+
+.card{
+
+ background:linear-gradient(145deg,#21142e,#120e19);
+
+ border:1px solid #593477;
+
+ border-radius:18px;padding:20px;margin:14px 0;
+
+ box-shadow:0 8px 28px #0005;
+
+}
+
+.card h2{font-size:18px;margin:0 0 10px}
+
+.card p{color:#b9a9c8;line-height:1.6;margin:0}
+
+.icon{font-size:24px;margin-bottom:12px}
+
+footer{text-align:center;color:#766a80;font-size:12px;padding:30px 0}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">CLOUD <span>FACTORY</span></div>
+
+ <div class="lang">
+
+  <button id="ru" class="active" onclick="setLang('ru')">RU</button>
+
+  <button id="pl" onclick="setLang('pl')">PL</button>
+
+ </div>
+
+</header>
+
+<main>
+
+ <section class="hero">
+
+  <div class="symbol">CF</div>
+
+  <h1>CLOUD <span>FACTORY</span></h1>
+
+  <p class="subtitle" id="welcome">
+
+   Добро пожаловать!<br>
+
+   Информационная страница Cloud Factory Czewa.
+
+  </p>
+
+ </section>
+
+ <section class="card">
+
+  <div class="icon">✦</div>
+
+  <h2 id="aboutTitle">О проекте</h2>
+
+  <p id="aboutText">Cloud Factory Czewa — наша информационная площадка. Здесь можно узнать больше о проекте и найти способы связи.</p>
+
+ </section>
+
+ <section class="card">
+
+  <div class="icon">◎</div>
+
+  <h2 id="contactTitle">Связаться с нами</h2>
+
+  <p id="contactText">По вопросам и обращениям напишите нам в Telegram.</p>
+
+ </section>
+
+ <section class="card">
+
+  <div class="icon">◈</div>
+
+  <h2 id="infoTitle">Информация</h2>
+
+  <p id="infoText">Следите за обновлениями и новостями проекта.</p>
+
+ </section>
+
+</main>
+
+<footer>© 2026 CLOUD FACTORY CZEWA</footer>
+
+<script>
+
+const translations={
+
+ru:{
+
+welcome:"Добро пожаловать!<br>Информационная страница Cloud Factory Czewa.",
+
+aboutTitle:"О проекте",
+
+aboutText:"Cloud Factory Czewa — наша информационная площадка. Здесь можно узнать больше о проекте и найти способы связи.",
+
+contactTitle:"Связаться с нами",
+
+contactText:"По вопросам и обращениям напишите нам в Telegram.",
+
+infoTitle:"Информация",
+
+infoText:"Следите за обновлениями и новостями проекта."
+
+},
+
+pl:{
+
+welcome:"Witamy!<br>Strona informacyjna Cloud Factory Czewa.",
+
+aboutTitle:"O projekcie",
+
+aboutText:"Cloud Factory Czewa to nasza platforma informacyjna. Tutaj możesz dowiedzieć się więcej o projekcie i znaleźć dane kontaktowe.",
+
+contactTitle:"Kontakt",
+
+contactText:"W razie pytań napisz do nas na Telegramie.",
+
+infoTitle:"Informacje",
+
+infoText:"Śledź aktualności i informacje o projekcie."
+
+}
+
+};
+
+function setLang(lang){
+
+document.documentElement.lang=lang;
+
+Object.keys(translations[lang]).forEach(id=>{
+
+document.getElementById(id).innerHTML=translations[lang][id];
+
+});
+
+document.getElementById("ru").classList.toggle("active",lang==="ru");
+
+document.getElementById("pl").classList.toggle("active",lang==="pl");
+
+}
+
+</script>
+
+</body>
+
+</html>
