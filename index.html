@@ -14,436 +14,128 @@
       --text-main: #1a1a1a;
       --text-muted: #7a828a;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-main);
-      min-height: 100vh;
-      padding-bottom: 85px;
-    }
-
-    .toast {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: #1c1c1e;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 1000;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      white-space: nowrap;
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      text-transform: uppercase;
-    }
-    .logo span {
-      color: var(--primary);
-    }
-    .badge-18 {
-      border: 1px solid #ccc;
-      border-radius: 12px;
-      padding: 3px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #555;
-      background: #fff;
-    }
-
-    .page {
-      display: none;
-      padding: 12px 14px;
-    }
-    .page.active {
-      display: block;
-    }
-
-    .catalog-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .catalog-header h2 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .catalog-header span {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card.out-of-stock {
-      opacity: 0.75;
-    }
-    .card.out-of-stock .img-wrap {
-      filter: grayscale(100%);
-    }
-
-    .img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #f5f6f8;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .stock-badge {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.94);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-    .subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .controls-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      background: #f2f4f5;
-      border-radius: 12px;
-      padding: 4px 8px;
-      gap: 10px;
-    }
-    .qty-btn {
-      border: none;
-      background: none;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      width: 18px;
-      text-align: center;
-    }
-    .qty-val {
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .price-tag {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .btn-add {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 14px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-add:active {
-      background: var(--primary-hover);
-    }
-    .btn-add:disabled {
-      background: #9eb3b0;
-      cursor: not-allowed;
-    }
-
-    .cart-item {
-      background: #fff;
-      border-radius: 18px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-    .cart-item img {
-      width: 60px;
-      height: 60px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #f5f6f8;
-    }
-    .cart-info {
-      flex: 1;
-    }
-    .cart-title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    .cart-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 3px 0 8px;
-    }
-    .cart-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .btn-del {
-      background: none;
-      border: none;
-      color: #999;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .summary-box {
-      background: #fff;
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-      margin-top: 10px;
-    }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .summary-row span:first-child {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .summary-row span:last-child {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #f4f5f7;
-      z-index: 500;
-      overflow-y: auto;
-      padding: 16px 16px 40px;
-    }
-    .modal.open {
-      display: block;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .close-modal {
-      background: #e2e4e8;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .delivery-option {
-      background: #e9ecef;
-      border: 2px solid transparent;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .delivery-option.selected {
-      background: #fff;
-      border-color: var(--primary);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid #dcdfe4;
-      background: #fff;
-      font-size: 15px;
-    }
-
-    .pay-method {
-      background: #fff;
-      border: 2px solid transparent;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .pay-method.selected {
-      border-color: var(--primary);
-      background: #f2f9f8;
-    }
-    .pay-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .pay-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 14px;
-      border-top: 1px solid rgba(0,0,0,0.06);
-      z-index: 200;
-    }
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      position: relative;
-      padding: 4px 14px;
-      border-radius: 14px;
-    }
-    .nav-item.active {
-      color: var(--primary);
-      background: rgba(31, 110, 102, 0.1);
-      font-weight: 700;
-    }
-    .nav-badge {
-      position: absolute;
-      top: 0;
-      right: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 10px;
-      display: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); min-height: 100vh; padding-bottom: 85px; }
+    .toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #1c1c1e; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; z-index: 1000; transition: transform 0.3s ease; white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 19px; font-weight: 900; text-transform: uppercase; }
+    .logo span { color: var(--primary); }
+    .badge-18 { border: 1px solid #ccc; border-radius: 12px; padding: 3px 9px; font-size: 12px; font-weight: 600; color: #555; background: #fff; }
+    .page { display: none; padding: 12px 14px; }
+    .page.active { display: block; }
+    .catalog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .catalog-header h2 { font-size: 20px; font-weight: 700; }
+    .catalog-header span { font-size: 14px; color: var(--text-muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { background: var(--card-bg); border-radius: 20px; padding: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .card.out-of-stock { opacity: 0.75; }
+    .card.out-of-stock .img-wrap { filter: grayscale(100%); }
+    .img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: #f5f6f8; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .stock-badge { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.94); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .title { font-size: 14px; font-weight: 800; text-transform: uppercase; line-height: 1.25; margin-bottom: 4px; }
+    .subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .controls-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .qty-box { display: flex; align-items: center; background: #f2f4f5; border-radius: 12px; padding: 4px 8px; gap: 10px; }
+    .qty-btn { border: none; background: none; font-size: 16px; font-weight: 600; color: var(--text-main); cursor: pointer; width: 18px; text-align: center; }
+    .qty-val { font-size: 14px; font-weight: 600; }
+    .price-tag { font-size: 16px; font-weight: 800; }
+    .btn-add { width: 100%; padding: 11px; border: none; border-radius: 14px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
+    .btn-add:disabled { background: #9eb3b0; cursor: not-allowed; }
+    .cart-item { background: #fff; border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .cart-item img { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; }
+    .cart-info { flex: 1; }
+    .cart-title { font-size: 14px; font-weight: 800; text-transform: uppercase; }
+    .cart-sub { font-size: 12px; color: var(--text-muted); margin: 3px 0 8px; }
+    .cart-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .btn-del { background: none; border: none; color: #999; font-size: 18px; cursor: pointer; }
+    .summary-box { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-top: 10px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal { display: none; position: fixed; inset: 0; background: #f4f5f7; z-index: 500; overflow-y: auto; padding: 16px 16px 40px; }
+    .modal.open { display: block; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-modal { background: #e2e4e8; border: none; padding: 6px 14px; border-radius: 16px; font-weight: 600; cursor: pointer; }
+    .delivery-option { background: #e9ecef; border: 2px solid transparent; border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; }
+    .delivery-option.selected { background: #fff; border-color: var(--primary); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-group input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid #dcdfe4; background: #fff; font-size: 15px; }
+    .pay-method { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
+    .pay-method.selected { border-color: var(--primary); background: #f2f9f8; }
+    .pay-title { font-weight: 700; font-size: 15px; }
+    .pay-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); display: flex; justify-content: space-around; padding: 8px 0 14px; border-top: 1px solid rgba(0,0,0,0.06); z-index: 200; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 500; cursor: pointer; position: relative; padding: 4px 14px; border-radius: 14px; }
+    .nav-item.active { color: var(--primary); background: rgba(31, 110, 102, 0.1); font-weight: 700; }
+    .nav-badge { position: absolute; top: 0; right: 8px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 10px; display: none; }
   </style>
 </head>
 <body>
+  <div id="app"></div>
+  <script>
+    const UNIT_PRICE = 45;
+    const PRODUCTS = [
+      { id: 1, name: "CHERRY COLA", stock: 3, color: "#9b1b30" },
+      { id: 2, name: "APPLE PEACH", stock: 4, color: "#e67e22" },
+      { id: 3, name: "BLUE RAZZ LEMONADE", stock: 8, color: "#2980b9" },
+      { id: 4, name: "WATERMELON CHERRY", stock: 0, color: "#e84393" }
+    ];
 
-  <div id="toast" class="toast">✔ <span id="toast-text">Dodano do koszyka</span></div>
-
-  <header>
-    <div class="logo">MY <span>SMOKE</span> Shop</div>
-    <div class="badge-18">18+</div>
-  </header>
-
-  <div id="page-home" class="page active">
-    <div class="catalog-header">
-      <h2>Liquidy</h2>
-      <span id="flavors-count">Smaków: 0</span>
-    </div>
-    <div id="product-grid" class="grid"></div>
-  </div>
-
-  <div id="page-cart" class="page">
-    <h2 style="margin-bottom: 14px;">Koszyk</h2>
-    <div id="cart-items"></div>
-    <div id="cart-summary" class="summary-box" style="display: none;">
-      <div class="summary-row">
-        <span>Butelek: <strong id="total-bottles">0</strong></span>
-        <span id="total-price">0 zł</span>
+    document.getElementById('app').innerHTML = `
+      <div id="toast" class="toast">✔ <span id="toast-text">Dodano do koszyka</span></div>
+      <header>
+        <div class="logo">MY <span>SMOKE</span> Shop</div>
+        <div class="badge-18">18+</div>
+      </header>
+      <div id="page-home" class="page active">
+        <div class="catalog-header">
+          <h2>Liquidy</h2>
+          <span id="flavors-count">Smaków: ${PRODUCTS.length}</span>
+        </div>
+        <div id="product-grid" class="grid"></div>
       </div>
-
-    
+      <div id="page-cart" class="page">
+        <h2 style="margin-bottom: 14px;">Koszyk</h2>
+        <div id="cart-items"></div>
+        <div id="cart-summary" class="summary-box" style="display: none;">
+          <div class="summary-row">
+            <span style="color:var(--text-muted)">Butelek: <strong id="total-bottles" style="color:#000">0</strong></span>
+            <span id="total-price" style="font-size:20px;font-weight:800">0 zł</span>
+          </div>
+          <div class="btn-add" onclick="openCheckout()">Przejdź do zamówienia</div>
+        </div>
+        <p id="empty-cart-msg" style="text-align:center; color:var(--text-muted); margin-top:40px;">Twój koszyk jest pusty</p>
+      </div>
+      <div id="page-profile" class="page">
+        <div class="summary-box">
+          <h3>Twój Profil</h3>
+          <p id="tg-user-info" style="color:var(--text-muted); margin-top:8px;">Użytkownik Telegram</p>
+        </div>
+      </div>
+      <div id="page-settings" class="page">
+        <div class="summary-box">
+          <h3>Ustawienia</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Waluta: PLN (zł) • Cena stała: 45 zł / szt.</p>
+        </div>
+      </div>
+      <div id="checkout-modal" class="modal">
+        <div class="modal-header">
+          <h2>Zamówienie</h2>
+          <div class="close-modal" onclick="closeCheckout()">✕ Zamknij</div>
+        </div>
+        <div class="delivery-option selected" onclick="selectDelivery(this, 'Automat DPD')">
+          <span>📍 Automat DPD</span><span class="check-icon">✔</span>
+        </div>
+        <div class="delivery-option" onclick="selectDelivery(this, 'Odbiór osobisty')">
+          <span>🏠 Odbiór osobisty – Częstochowa</span><span class="check-icon"></span>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label>Imię i nazwisko *</label>
+          <input type="text" id="inp-name" placeholder="Jan Kowalski">
+        </div>
+        <div class="form-group">
+          <label>Adres e-mail *</label>
+          <input type="email" id="inp-email" placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
