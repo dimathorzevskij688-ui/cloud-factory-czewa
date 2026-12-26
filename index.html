@@ -1,239 +1,456 @@
 <!DOCTYPE html>
-
-<html lang="ru">
-
+<html lang="pl">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MY SMOKE Shop</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --primary: #1F6E66;
+      --primary-hover: #17544e;
+      --bg-gradient: linear-gradient(135deg, #d7f3ea 0%, #f4f7f6 50%, #f8e4ea 100%);
+      --card-bg: #ffffff;
+      --text-main: #1a1a1a;
+      --text-muted: #7a828a;
+      --border-light: #e6e8eb;
+    }
 
-<meta charset="UTF-8">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 85px;
+    }
 
-<title>Cloud Factory Czewa</title>
+    /* Уведомление сверху */
+    .toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #1c1c1e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
 
-<style>
+    /* Шапка */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .badge-18 {
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      background: #fff;
+    }
 
-*{box-sizing:border-box}
+    /* Контейнер страниц */
+    .page {
+      display: none;
+      padding: 12px 14px;
+    }
+    .page.active {
+      display: block;
+    }
 
-body{
+    /* Заголовок каталога */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .catalog-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .catalog-header span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
 
- margin:0;
+    /* Сетка товаров */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
 
- min-height:100vh;
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
- background:radial-gradient(ellipse at top,#291044 0%,#100b18 48%,#08080c 100%);
+    .card.out-of-stock {
+      opacity: 0.75;
+    }
+    .card.out-of-stock .img-wrap img {
+      filter: grayscale(100%);
+    }
 
- color:#fff;
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f5f6f8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
- font-family:Arial,sans-serif;
+    .stock-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .card.out-of-stock .stock-badge {
+      color: #666;
+    }
 
- padding:22px 18px;
+    .title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
 
-}
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
 
-header{
+    .qty-box {
+      display: flex;
+      align-items: center;
+      background: #f2f4f5;
+      border-radius: 12px;
+      padding: 4px 8px;
+      gap: 10px;
+    }
+    .qty-btn {
+      border: none;
+      background: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      width: 18px;
+      text-align: center;
+    }
+    .qty-val {
+      font-size: 14px;
+      font-weight: 600;
+    }
 
- display:flex;
+    .price-tag {
+      font-size: 16px;
+      font-weight: 800;
+    }
 
- justify-content:space-between;
+    .btn-add {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add:active {
+      background: var(--primary-hover);
+    }
+    .btn-add:disabled {
+      background: #9eb3b0;
+      cursor: not-allowed;
+    }
 
- align-items:center;
+    /* Корзина */
+    .cart-item {
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f5f6f8;
+    }
+    .cart-info {
+      flex: 1;
+    }
+    .cart-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .cart-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 3px 0 8px;
+    }
+    .cart-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-del {
+      background: none;
+      border: none;
+      color: #999;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+    }
 
-}
+    .summary-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      margin-top: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .summary-row span:first-child {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .summary-row span:last-child {
+      font-size: 20px;
+      font-weight: 800;
+    }
 
-.logo{font-size:19px;font-weight:800;letter-spacing:1px}
+    /* Модалка оформления заказа */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #f4f5f7;
+      z-index: 500;
+      overflow-y: auto;
+      padding: 16px 16px 40px;
+    }
+    .modal.open {
+      display: block;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .close-modal {
+      background: #e2e4e8;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-.logo span{color:#bd75ff}
+    .delivery-option {
+      background: #e9ecef;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .delivery-option.selected {
+      background: #fff;
+      border-color: var(--primary);
+    }
 
-.lang button{
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #dcdfe4;
+      background: #fff;
+      font-size: 15px;
+    }
 
- background:#21142d;color:#fff;border:1px solid #7741a0;
+    .pay-method {
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pay-method.selected {
+      border-color: var(--primary);
+      background: #f2f9f8;
+    }
+    .pay-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .pay-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
- border-radius:9px;padding:8px 11px;margin-left:4px;
-
-}
-
-.lang button.active{background:#873bc1}
-
-.hero{
-
- text-align:center;
-
- padding:70px 10px 40px;
-
-}
-
-.symbol{
-
- width:92px;height:92px;margin:auto auto 25px;
-
- border:1px solid #b66cff;border-radius:28px;
-
- display:grid;place-items:center;
-
- font-size:42px;color:#d4a0ff;
-
- box-shadow:0 0 35px #8e36c866;
-
-}
-
-h1{font-size:32px;margin:0 0 12px}
-
-h1 span{color:#c17aff}
-
-.subtitle{color:#b9a9c8;line-height:1.6}
-
-.card{
-
- background:linear-gradient(145deg,#21142e,#120e19);
-
- border:1px solid #593477;
-
- border-radius:18px;padding:20px;margin:14px 0;
-
- box-shadow:0 8px 28px #0005;
-
-}
-
-.card h2{font-size:18px;margin:0 0 10px}
-
-.card p{color:#b9a9c8;line-height:1.6;margin:0}
-
-.icon{font-size:24px;margin-bottom:12px}
-
-footer{text-align:center;color:#766a80;font-size:12px;padding:30px 0}
-
-</style>
-
+    /* Нижняя навигация */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 14px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      z-index: 200;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 12px;
+      border-radius: 14px;
+    }
+    .nav-item.active {
+      color: var(--primary);
+      background: rgba(31, 110, 102, 0.1);
+      font-weight: 700;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-
- <div class="logo">CLOUD <span>FACTORY</span></div>
-
- <div class="lang">
-
-  <button id="ru" class="active" onclick="setLang('ru')">RU</button>
-
-  <button id="pl" onclick="setLang('pl')">PL</button>
-
- </div>
-
-</header>
-
-<main>
-
- <section class="hero">
-
-  <div class="symbol">CF</div>
-
-  <h1>CLOUD <span>FACTORY</span></h1>
-
-  <p class="subtitle" id="welcome">
-
-   Добро пожаловать!<br>
-
-   Информационная страница Cloud Factory Czewa.
-
-  </p>
-
- </section>
-
- <section class="card">
-
-  <div class="icon">✦</div>
-
-  <h2 id="aboutTitle">О проекте</h2>
-
-  <p id="aboutText">Cloud Factory Czewa — наша информационная площадка. Здесь можно узнать больше о проекте и найти способы связи.</p>
-
- </section>
-
- <section class="card">
-
-  <div class="icon">◎</div>
-
-  <h2 id="contactTitle">Связаться с нами</h2>
-
-  <p id="contactText">По вопросам и обращениям напишите нам в Telegram.</p>
-
- </section>
-
- <section class="card">
-
-  <div class="icon">◈</div>
-
-  <h2 id="infoTitle">Информация</h2>
-
-  <p id="infoText">Следите за обновлениями и новостями проекта.</p>
-
- </section>
-
-</main>
-
-<footer>© 2026 CLOUD FACTORY CZEWA</footer>
-
-<script>
-
-const translations={
-
-ru:{
-
-welcome:"Добро пожаловать!<br>Информационная страница Cloud Factory Czewa.",
-
-aboutTitle:"О проекте",
-
-aboutText:"Cloud Factory Czewa — наша информационная площадка. Здесь можно узнать больше о проекте и найти способы связи.",
-
-contactTitle:"Связаться с нами",
-
-contactText:"По вопросам и обращениям напишите нам в Telegram.",
-
-infoTitle:"Информация",
-
-infoText:"Следите за обновлениями и новостями проекта."
-
-},
-
-pl:{
-
-welcome:"Witamy!<br>Strona informacyjna Cloud Factory Czewa.",
-
-aboutTitle:"O projekcie",
-
-aboutText:"Cloud Factory Czewa to nasza platforma informacyjna. Tutaj możesz dowiedzieć się więcej o projekcie i znaleźć dane kontaktowe.",
-
-contactTitle:"Kontakt",
-
-contactText:"W razie pytań napisz do nas na Telegramie.",
-
-infoTitle:"Informacje",
-
-infoText:"Śledź aktualności i informacje o projekcie."
-
-}
-
-};
-
-function setLang(lang){
-
-document.documentElement.lang=lang;
-
-Object.keys(translations[lang]).forEach(id=>{
-
-document.getElementById(id).innerHTML=translations[lang][id];
-
-});
-
-document.getElementById("ru").classList.toggle("active",lang==="ru");
-
-document.getElementById("pl").classList.toggle("active",lang==="pl");
-
-}
-
-</script>
-
-</body>
-
-</html>
+  <!-- Уведомление -->
+  <div id="toast" class="toast">✔ <span id="toast-text">Dodano do koszyka</span></div>
+
+  <!-- Шапка -->
+  <header>
+    <div class="logo">MY <span>SMOKE</span> Shop</div>
+    <div class="badge-18">18+</div>
+  </header>
+
+  <!-- Главная (Каталог) -->
+  <div id="page-home" class="page active">
+    <div class="catalog-header">
+      <h2>Liquidy</h2>
+      <span id="flavors-count">Smaków: 0</span>
+    </div>
+    <div id="product-grid" class="grid"></div>
